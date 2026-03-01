@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WoodCraft Elite | Демо-сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a0f1e, #1a1f2f);
+            color: #e0e0e0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Видео фон */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.15;
+            filter: blur(8px) brightness(0.5);
+        }
+
+        /* Анимированные частицы */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            border-radius: 50%;
+            filter: blur(5px);
+            animation: floatParticle 15s infinite ease-in-out;
+            opacity: 0.15;
+        }
+
+        @keyframes floatParticle {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(100px, -50px) scale(1.2); }
+            50% { transform: translate(200px, 50px) scale(0.8); }
+            75% { transform: translate(50px, 100px) scale(1.1); }
+        }
+
+        /* КРАСНОЕ ПРЕДУПРЕЖДЕНИЕ */
+        .disclaimer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: disclaimerFadeIn 0.5s;
+        }
+
+        @keyframes disclaimerFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .disclaimer-modal {
+            max-width: 700px;
+            width: 90%;
+            background: linear-gradient(145deg, #2c0a0a, #4a1a1a);
+            border: 3px solid #ff3333;
+            border-radius: 40px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 0, 0, 0.5),
+                        0 0 0 2px rgba(255, 255, 255, 0.1) inset;
+            animation: disclaimerPulse 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .disclaimer-modal::before {
+            content: '⚠️';
+            position: absolute;
+            top: -30px;
+            left: -30px;
+            font-size: 150px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        .disclaimer-modal::after {
+            content: '⚠️';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            font-size: 150px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+
+        @keyframes disclaimerPulse {
+            0%, 100% {
+                box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 100px rgba(255, 0, 0, 0.8);
+            }
+        }
+
+        .disclaimer-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: iconShake 0.5s infinite;
+        }
+
+        @keyframes iconShake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-10deg); }
+        }
+
+        .disclaimer-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #ff3333;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff0000;
+            letter-spacing: 4px;
+        }
+
+        .disclaimer-text {
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 500;
+            background: rgba(255, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 20px;
+            border-left: 5px solid #ff3333;
+            border-right: 5px solid #ff3333;
+        }
+
+        .disclaimer-list {
+            text-align: left;
+            color: #ffb3b3;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            font-size: 1.1rem;
+        }
+
+        .disclaimer-list li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+            list-style: none;
+        }
+
+        .disclaimer-list li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .disclaimer-button {
+            background: linear-gradient(145deg, #ff3333, #990000);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border: 2px solid #ff9999;
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.5);
+            margin-top: 20px;
+        }
+
+        .disclaimer-button:hover {
+            transform: scale(1.1) translateY(-5px);
+            background: linear-gradient(145deg, #ff5555, #bb0000);
+            box-shadow: 0 20px 40px rgba(255, 0, 0, 0.8);
+            border-color: white;
+        }
+
+        .disclaimer-button:active {
+            transform: scale(0.95);
+        }
+
+        .disclaimer-warning {
+            font-size: 1rem;
+            color: #ff9999;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* Cookie уведомление */
+        .cookie-consent {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(200%);
+            width: 90%;
+            max-width: 900px;
+            background: rgba(20, 25, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(218, 165, 32, 0.3),
+                        0 0 30px rgba(218, 165, 32, 0.2);
+            z-index: 10000;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .cookie-consent.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Навигация */
+        .navbar {
+            background: rgba(10, 15, 30, 0.85);
+            backdrop-filter: blur(20px);
+            padding: 1.2rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-bottom: 1px solid rgba(218, 165, 32, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .navbar:hover {
+            background: rgba(20, 25, 40, 0.95);
+            box-shadow: 0 15px 40px rgba(218, 165, 32, 0.2);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(218, 165, 32, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(145deg, #8B4513, #5D3A1A);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #DAA520;
+            font-size: 28px;
+            transform: rotate(45deg);
+            transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.3);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(405deg) scale(1.2);
+            box-shadow: 0 0 40px #DAA520;
+        }
+
+        .logo-text {
+            color: white;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(218, 165, 32, 0.5);
+        }
+
+        .logo-text span {
+            color: #DAA520;
+            font-weight: 300;
+            position: relative;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 8px 0;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #DAA520, #8B4513, #DAA520);
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border-radius: 3px;
+            box-shadow: 0 0 10px #DAA520;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #DAA520;
+            text-shadow: 0 0 10px #DAA520;
+        }
+
+        /* Языковой селектор */
+        .language-selector {
+            display: flex;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 50px;
+            border: 1px solid rgba(218, 165, 32, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .lang-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: transparent;
+            color: white;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lang-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, #DAA520, transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .lang-btn:hover::before {
+            width: 150px;
+            height: 150px;
+        }
+
+        .lang-btn.active {
+            background: #DAA520;
+            color: #0a0f1e;
+            box-shadow: 0 0 20px #DAA520;
+            transform: scale(1.1);
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .phone-btn {
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .phone-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .phone-btn:hover::before {
+            left: 100%;
+        }
+
+        .phone-btn:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.5);
+        }
+
+        /* Хлебные крошки */
+        .breadcrumbs {
+            padding: 100px 5% 20px;
+            background: transparent;
+            position: relative;
+            z-index: 10;
+        }
+
+        .breadcrumbs-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #b0b0b0;
+            font-size: 1rem;
+        }
+
+        .breadcrumb-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .breadcrumb-link {
+            color: #DAA520;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(218, 165, 32, 0.1);
+        }
+
+        .breadcrumb-link:hover {
+            background: #DAA520;
+            color: #0a0f1e;
+            transform: translateY(-2px);
+        }
+
+        .breadcrumb-current {
+            color: white;
+            font-weight: 600;
+            padding: 5px 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+        }
+
+        .breadcrumb-separator {
+            color: #DAA520;
+            font-size: 1.2rem;
+        }
+
+        /* Страницы */
+        .page {
+            display: none;
+            animation: pageTransition 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageTransition {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Главный экран */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            animation: heroGlow 3s infinite alternate;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes heroGlow {
+            0% { text-shadow: 0 0 20px rgba(218,165,32,0.3); }
+            100% { text-shadow: 0 0 40px rgba(218,165,32,0.6); }
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 1s ease, floatText 4s ease-in-out infinite;
+        }
+
+        @keyframes floatText {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero h1 span {
+            color: #DAA520;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #DAA520, transparent);
+            animation: lineGlow 2s infinite;
+        }
+
+        @keyframes lineGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; box-shadow: 0 0 20px #DAA520; }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .btn {
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.3), transparent);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(218, 165, 32, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid #DAA520;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-outline:hover {
+            background: #DAA520;
+            color: #0a0f1e;
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 20px 40px rgba(218, 165, 32, 0.4);
+        }
+
+        /* Секция преимуществ */
+        .features {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInScale 1s;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: #DAA520;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(218,165,32,0.3);
+        }
+
+        .section-title p {
+            color: #b0b0b0;
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(218, 165, 32, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(218,165,32,0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .feature-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: #DAA520;
+            box-shadow: 0 30px 50px rgba(218, 165, 32, 0.3);
+        }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(145deg, #8B4513, #5D3A1A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #DAA520;
+            font-size: 42px;
+            transition: all 0.6s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotateY(360deg) scale(1.2);
+            box-shadow: 0 0 40px #DAA520;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #DAA520;
+        }
+
+        .feature-card p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        /* Секция продукции */
+        .products {
+            padding: 100px 5%;
+            background: linear-gradient(145deg, #0f1424, #1a1f2f);
+            position: relative;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto 50px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(218, 165, 32, 0.1);
+            position: relative;
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(218,165,32,0.3), transparent);
+            animation: borderGlow 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .product-card:hover::after {
+            opacity: 1;
+        }
+
+        @keyframes borderGlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: #DAA520;
+            box-shadow: 0 40px 60px rgba(218, 165, 32, 0.3);
+        }
+
+        .product-image {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.6s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.8));
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.15);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: all 0.4s;
+            backdrop-filter: blur(5px);
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .product-overlay span {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border: 2px solid #DAA520;
+            border-radius: 50px;
+            transform: translateY(20px);
+            transition: all 0.4s;
+            background: rgba(218,165,32,0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .product-card:hover .product-overlay span {
+            transform: translateY(0);
+        }
+
+        .product-info {
+            padding: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #DAA520;
+        }
+
+        .product-info p {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 15px;
+        }
+
+        .price-container {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #DAA520;
+            text-shadow: 0 0 10px rgba(218,165,32,0.5);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #808080;
+            font-size: 1.1rem;
+        }
+
+        .discount-badge {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .btn-order {
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-order:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(218,165,32,0.4);
+        }
+
+        .load-more-btn {
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .load-more-btn .btn {
+            padding: 1.5rem 4rem;
+            font-size: 1.3rem;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .load-more-btn .btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(255,255,255,0.3), transparent);
+            animation: rotate 3s linear infinite;
+        }
+
+        .load-more-btn .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 40px rgba(218,165,32,0.5);
+        }
+
+        /* Страница материалов */
+        .materials-page {
+            padding: 100px 5%;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .materials-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .materials-header h1 {
+            font-size: 4rem;
+            color: #DAA520;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(218,165,32,0.3);
+        }
+
+        .materials-header p {
+            font-size: 1.3rem;
+            color: #b0b0b0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .materials-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .material-category {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(218, 165, 32, 0.2);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .material-category::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(218,165,32,0.1), transparent);
+            animation: rotate 15s linear infinite;
+        }
+
+        .material-category:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-color: #DAA520;
+            box-shadow: 0 30px 50px rgba(218,165,32,0.3);
+        }
+
+        .category-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(145deg, #8B4513, #5D3A1A);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: #DAA520;
+            font-size: 48px;
+            transition: all 0.6s;
+        }
+
+        .material-category:hover .category-icon {
+            transform: rotateY(360deg) scale(1.1);
+            box-shadow: 0 0 40px #DAA520;
+        }
+
+        .material-category h2 {
+            font-size: 2rem;
+            color: #DAA520;
+            margin-bottom: 15px;
+        }
+
+        .material-category p {
+            color: #b0b0b0;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .category-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .category-stats span {
+            color: #DAA520;
+            font-weight: 600;
+        }
+
+        /* Подкатегория */
+        .subcategory-page {
+            padding: 100px 5%;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .subcategory-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .back-btn {
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 10px 30px rgba(218,165,32,0.4);
+        }
+
+        .subcategory-title {
+            font-size: 3rem;
+            color: #DAA520;
+            text-shadow: 0 0 30px rgba(218,165,32,0.3);
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .item-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(218, 165, 32, 0.2);
+            text-align: center;
+        }
+
+        .item-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border-color: #DAA520;
+            box-shadow: 0 20px 40px rgba(218,165,32,0.3);
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.4s;
+        }
+
+        .item-card:hover .item-image {
+            transform: scale(1.05);
+        }
+
+        .item-card h3 {
+            font-size: 1.5rem;
+            color: #DAA520;
+            margin-bottom: 10px;
+        }
+
+        .item-card p {
+            color: #b0b0b0;
+            margin-bottom: 15px;
+        }
+
+        .item-price {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .item-price span {
+            color: #DAA520;
+            font-weight: 600;
+        }
+
+        .btn-details {
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-details:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(218,165,32,0.4);
+        }
+
+        /* Детали товара */
+        .detail-page {
+            padding: 100px 5%;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        .detail-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 40px;
+            padding: 40px;
+            border: 1px solid rgba(218, 165, 32, 0.2);
+        }
+
+        .detail-image {
+            height: 500px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transition: all 0.5s;
+        }
+
+        .detail-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 30px 60px rgba(218,165,32,0.3);
+        }
+
+        .detail-info h2 {
+            font-size: 2.5rem;
+            color: #DAA520;
+            margin-bottom: 20px;
+        }
+
+        .detail-description {
+            color: #b0b0b0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .detail-specs {
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(218,165,32,0.2);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #DAA520;
+            font-weight: 600;
+        }
+
+        .spec-value {
+            color: white;
+        }
+
+        .detail-price {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .detail-price span {
+            color: #DAA520;
+            font-weight: 700;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-buy {
+            flex: 2;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .btn-buy:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(218,165,32,0.4);
+        }
+
+        .btn-favorite {
+            flex: 1;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid #DAA520;
+            padding: 15px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .btn-favorite:hover {
+            background: #DAA520;
+            color: #0a0f1e;
+        }
+
+        /* Услуги */
+        .services {
+            padding: 100px 5%;
+            background: linear-gradient(145deg, #0a0f1e, #1a1f2f);
+            position: relative;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            text-align: center;
+            padding: 50px 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border: 1px solid rgba(218, 165, 32, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(218,165,32,0.1), transparent);
+            animation: rotate 15s linear infinite;
+        }
+
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: #DAA520;
+            box-shadow: 0 30px 50px rgba(218,165,32,0.3);
+        }
+
+        .service-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            color: #0a0f1e;
+            transition: all 0.6s;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover .service-icon {
+            transform: rotateY(360deg) scale(1.2);
+            box-shadow: 0 0 40px #DAA520;
+        }
+
+        .service-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: #DAA520;
+        }
+
+        .service-card p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .service-card .btn-order {
+            margin-top: 20px;
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+
+        /* Контакты */
+        .contacts {
+            padding: 100px 5%;
+            position: relative;
+        }
+
+        .contacts-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(218, 165, 32, 0.1);
+        }
+
+        .contact-info h3 {
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+            color: #DAA520;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            transition: all 0.4s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .contact-detail:hover {
+            transform: translateX(20px);
+            background: rgba(218,165,32,0.1);
+            border-color: #DAA520;
+            box-shadow: 0 10px 30px rgba(218,165,32,0.2);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #0a0f1e;
+        }
+
+        .contact-text {
+            font-size: 1.2rem;
+        }
+
+        .contact-text strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #DAA520;
+            font-size: 1.1rem;
+        }
+
+        .contact-text span {
+            color: #b0b0b0;
+        }
+
+        .map {
+            height: 500px;
+            background: linear-gradient(145deg, #0f1424, #1a1f2f);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            border: 1px solid rgba(218, 165, 32, 0.2);
+            transition: all 0.4s;
+        }
+
+        .map:hover {
+            transform: scale(1.02);
+            border-color: #DAA520;
+            box-shadow: 0 20px 40px rgba(218,165,32,0.3);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #DAA520;
+            font-size: 1.3rem;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(45deg, #0f1424, #1a1f2f);
+            animation: gradientMove 5s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Форма обратной связи */
+        .feedback-form {
+            max-width: 800px;
+            margin: 60px auto 0;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(218, 165, 32, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(218, 165, 32, 0.2);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background: rgba(0,0,0,0.3);
+            color: white;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #DAA520;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(218, 165, 32, 0.2);
+            transform: scale(1.02);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            letter-spacing: 2px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(218,165,32,0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0a0f1e;
+            color: white;
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(218, 165, 32, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 {
+            color: #DAA520;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #DAA520;
+            box-shadow: 0 0 10px #DAA520;
+        }
+
+        .footer-col a {
+            color: #b0b0b0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .footer-col a:hover {
+            color: #DAA520;
+            transform: translateX(10px);
+        }
+
+        .footer-col p {
+            color: #b0b0b0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s;
+            cursor: pointer;
+            font-size: 24px;
+            border: 1px solid transparent;
+        }
+
+        .social-link:hover {
+            background: #DAA520;
+            transform: translateY(-10px) scale(1.2);
+            border-color: white;
+            box-shadow: 0 10px 20px rgba(218,165,32,0.4);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #808080;
+            font-size: 1rem;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFadeIn 0.5s;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a1f2f, #0a0f1e);
+            padding: 50px;
+            border-radius: 40px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            border: 1px solid #DAA520;
+            box-shadow: 0 30px 60px rgba(218,165,32,0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 32px;
+            cursor: pointer;
+            color: #DAA520;
+            transition: all 0.3s;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg) scale(1.2);
+            color: white;
+            background: #DAA520;
+        }
+
+        /* Уведомления */
+        .notification-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            pointer-events: auto;
+        }
+
+        .notification {
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(218,165,32,0.3);
+            transform: translateX(400px);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 350px;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            animation: notificationGlow 2s infinite;
+        }
+
+        @keyframes notificationGlow {
+            0%, 100% { box-shadow: 0 15px 30px rgba(218,165,32,0.3); }
+            50% { box-shadow: 0 20px 40px rgba(218,165,32,0.6); }
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification:hover {
+            transform: translateX(-10px) scale(1.05);
+        }
+
+        .notification-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .notification-message {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .notification-timer {
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            margin-top: 10px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .notification-timer-bar {
+            height: 100%;
+            background: white;
+            animation: timer 5s linear;
+        }
+
+        @keyframes timer {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* Кнопка наверх */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(145deg, #DAA520, #8B4513);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.4s;
+            z-index: 1000;
+            border: 2px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .scroll-top:hover {
+            transform: scale(1.2);
+            box-shadow: 0 20px 40px rgba(218,165,32,0.5);
+        }
+
+        /* Медиа запросы */
+        @media (min-width: 2560px) {
+            html {
+                font-size: 18px;
+            }
+            
+            .hero h1 {
+                font-size: 6rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .materials-categories {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .detail-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .language-selector {
+                position: absolute;
+                top: 80px;
+                right: 20px;
+                background: rgba(0,0,0,0.9);
+            }
+            
+            .cookie-buttons {
+                flex-direction: column;
+            }
+            
+            .cookie-btn {
+                width: 100%;
+            }
+            
+            .materials-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .subcategory-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .detail-content {
+                padding: 20px;
+            }
+            
+            .disclaimer-title {
+                font-size: 2rem;
+            }
+            
+            .disclaimer-text {
+                font-size: 1.1rem;
+            }
+            
+            .disclaimer-button {
+                padding: 15px 30px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- КРАСНОЕ ПРЕДУПРЕЖДЕНИЕ ПРИ ЗАХОДЕ -->
+    <div class="disclaimer-overlay" id="disclaimerOverlay">
+        <div class="disclaimer-modal">
+            <div class="disclaimer-icon">⚠️</div>
+            <h1 class="disclaimer-title">ВНИМАНИЕ!</h1>
+            
+            <div class="disclaimer-text">
+                Данный сайт создан исключительно в <span style="color: #ff9999; font-weight: 900;">РАЗВЛЕКАТЕЛЬНЫХ</span> и <span style="color: #ff9999; font-weight: 900;">ДЕМОНСТРАЦИОННЫХ</span> целях
+            </div>
+            
+            <ul class="disclaimer-list">
+                <li><strong>Это не реальный магазин</strong> - все товары, цены и описания вымышлены</li>
+                <li><strong>Никаких реальных покупок</strong> - кнопки "Купить" и "Заказать" не работают</li>
+                <li><strong>Демонстрация навыков</strong> - сайт показывает возможности веб-разработки</li>
+                <li><strong>Совпадения случайны</strong> - любые совпадения с реальными брендами являются случайными</li>
+                <li><strong>Не является офертой</strong> - информация на сайте не является публичной офертой</li>
+            </ul>
+            
+            <button class="disclaimer-button" onclick="closeDisclaimer()">
+                Я ПОНИМАЮ
+            </button>
+            
+            <div class="disclaimer-warning">
+                Нажимая кнопку, вы подтверждаете, что осознаете развлекательный характер сайта
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie уведомление -->
+    <div class="cookie-consent" id="cookieConsent">
+        <div class="cookie-content">
+            <div class="cookie-header">
+                <span data-ru="Мы уважаем вашу частную жизнь" 
+                      data-en="We respect your privacy" 
+                      data-zh="我们尊重您的隐私">
+                    Мы уважаем вашу частную жизнь
+                </span>
+            </div>
+            <div class="cookie-text" 
+                 data-ru="Нажмите «Изменить настройки», чтобы изменить параметры использования файлов cookie. Нажимая «Принять все файлы cookie», вы соглашаетесь на сохранение файлов cookie, кроме строго необходимых, или нажимаете «Отклонить все», если не согласны. Для получения дополнительной информации ознакомьтесь с нашей [Политикой использования файлов cookie](#)."
+                 data-en="Click 'Change settings' to change your cookie settings. By clicking 'Accept all cookies', you agree to the storage of cookies, except strictly necessary, or click 'Reject all' if you disagree. For more information, please read our [Cookie Policy](#)."
+                 data-zh="单击“更改设置”更改 cookie 设置。单击“接受所有 cookie”，即表示您同意存储 cookie（严格必要的除外），如果不同意，请单击“全部拒绝”。有关更多信息，请阅读我们的 [Cookie 政策](#)。">
+                Нажмите «Изменить настройки», чтобы изменить параметры использования файлов cookie. Нажимая «Принять все файлы cookie», вы соглашаетесь на сохранение файлов cookie, кроме строго необходимых, или нажимаете «Отклонить все», если не согласны. Для получения дополнительной информации ознакомьтесь с нашей <a href="#">Политикой использования файлов cookie</a>.
+            </div>
+            <div class="cookie-buttons">
+                <button class="cookie-btn accept" onclick="acceptCookies()" 
+                        data-ru="Принять все файлы cookie" 
+                        data-en="Accept all cookies" 
+                        data-zh="接受所有 cookie">
+                    Принять все файлы cookie
+                </button>
+                <button class="cookie-btn reject" onclick="rejectCookies()" 
+                        data-ru="Отклонить все" 
+                        data-en="Reject all" 
+                        data-zh="全部拒绝">
+                    Отклонить все
+                </button>
+                <button class="cookie-btn settings" onclick="openCookieSettings()" 
+                        data-ru="Изменить настройки" 
+                        data-en="Change settings" 
+                        data-zh="更改设置">
+                    Изменить настройки
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Видео фон для 4K эффекта -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="https://player.vimeo.com/external/370468553.sd.mp4?s=90da584e52d4f657d3af0b32e1d3050e7b9df0bd&profile_id=139&oauth2_token_id=57447761" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Анимированные частицы -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Навигация -->
+    <nav class="navbar" id="navbar">
+        <div class="logo" onclick="goToHome()">
+            <div class="logo-icon">🌲</div>
+            <div class="logo-text">WOOD<span>CRAFT</span></div>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a onclick="goToHome()" data-ru="Главная" data-en="Home" data-zh="首页">Главная</a>
+            <a onclick="scrollToSection('products')" data-ru="Лестницы" data-en="Stairs" data-zh="楼梯">Лестницы</a>
+            <a onclick="goToMaterials()" data-ru="Материалы" data-en="Materials" data-zh="材料">Материалы</a>
+            <a onclick="scrollToSection('services')" data-ru="Услуги" data-en="Services" data-zh="服务">Услуги</a>
+            <a onclick="scrollToSection('contacts')" data-ru="Контакты" data-en="Contacts" data-zh="联系方式">Контакты</a>
+        </div>
+        
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('ru')">RU</button>
+            <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+            <button class="lang-btn" onclick="changeLanguage('zh')">中文</button>
+        </div>
+        
+        <button class="phone-btn" onclick="openModal('call')">
+            <span>📞</span> <span data-ru="Позвонить" data-en="Call" data-zh="打电话">Позвонить</span>
+        </button>
+    </nav>
+
+    <!-- Хлебные крошки -->
+    <div class="breadcrumbs" id="breadcrumbs">
+        <div class="breadcrumbs-container" id="breadcrumbsContainer">
+            <div class="breadcrumb-item">
+                <span class="breadcrumb-link" onclick="goToHome()">Главная</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Страница 1: Главная -->
+    <div class="page active" id="home-page">
+        <!-- Главный экран -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 data-ru="Деревянные лестницы<br><span>премиум-класса</span>" 
+                    data-en="Wooden Stairs<br><span>Premium Class</span>" 
+                    data-zh="木制楼梯<br><span> premium 级</span>">
+                    Деревянные лестницы<br><span>премиум-класса</span>
+                </h1>
+                <p data-ru="Создаем уют и комфорт в вашем доме с 2002 года. Индивидуальный подход к каждому проекту."
+                   data-en="Creating coziness and comfort in your home since 2002. Individual approach to each project."
+                   data-zh="自2002年以来，为您的家营造温馨舒适。对每个项目采取个性化方法。">
+                    Создаем уют и комфорт в вашем доме с 2002 года. Индивидуальный подход к каждому проекту.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openModal('calculate')" data-ru="Рассчитать стоимость" data-en="Calculate cost" data-zh="计算成本">Рассчитать стоимость</button>
+                    <button class="btn btn-outline" onclick="scrollToSection('products')" data-ru="Наши работы" data-en="Our works" data-zh="我们的作品">Наши работы</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="features">
+            <div class="section-title">
+                <h2 data-ru="Почему выбирают нас" data-en="Why choose us" data-zh="为什么选择我们">Почему выбирают нас</h2>
+                <p data-ru="Более 22 лет опыта, сотни довольных клиентов и тысячи реализованных проектов"
+                   data-en="More than 22 years of experience, hundreds of satisfied clients and thousands of completed projects"
+                   data-zh="超过22年的经验，数百名满意的客户和数千个已完成的项目">
+                    Более 22 лет опыта, сотни довольных клиентов и тысячи реализованных проектов
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" onclick="openModal('feature', 'Экологичность')">
+                    <div class="feature-icon">🌳</div>
+                    <h3 data-ru="Экологичность" data-en="Eco-friendly" data-zh="环保">Экологичность</h3>
+                    <p data-ru="Используем только натуральное дерево высшего качества из экологически чистых регионов"
+                       data-en="We use only high-quality natural wood from eco-friendly regions"
+                       data-zh="我们只使用来自环保地区的高品质天然木材">
+                        Используем только натуральное дерево высшего качества из экологически чистых регионов
+                    </p>
+                </div>
+                
+                <div class="feature-card" onclick="openModal('feature', 'Технологии')">
+                    <div class="feature-icon">⚙️</div>
+                    <h3 data-ru="Современные технологии" data-en="Modern technologies" data-zh="现代技术">Современные технологии</h3>
+                    <p data-ru="Применяем инновационные методы обработки дерева для максимальной долговечности"
+                       data-en="We use innovative wood processing methods for maximum durability"
+                       data-zh="我们采用创新的木材加工方法，实现最大耐用性">
+                        Применяем инновационные методы обработки дерева для максимальной долговечности
+                    </p>
+                </div>
+                
+                <div class="feature-card" onclick="openModal('feature', 'Дизайн')">
+                    <div class="feature-icon">🎨</div>
+                    <h3 data-ru="Индивидуальный дизайн" data-en="Individual design" data-zh="个性化设计">Индивидуальный дизайн</h3>
+                    <p data-ru="Разработаем уникальный проект, идеально подходящий под ваш интерьер"
+                       data-en="We will develop a unique project perfectly suited to your interior"
+                       data-zh="我们将开发一个独特的设计，完美适合您的室内环境">
+                        Разработаем уникальный проект, идеально подходящий под ваш интерьер
+                    </p>
+                </div>
+                
+                <div class="feature-card" onclick="openModal('feature', 'Полный цикл')">
+                    <div class="feature-icon">🔧</div>
+                    <h3 data-ru="Полный цикл работ" data-en="Full cycle of work" data-zh="完整的工程周期">Полный цикл работ</h3>
+                    <p data-ru="От замера и проекта до установки и обслуживания - всё в одних руках"
+                       data-en="From measurement and design to installation and maintenance - everything in one hands"
+                       data-zh="从测量和设计到安装和维护 - 一切尽在掌握">
+                        От замера и проекта до установки и обслуживания - всё в одних руках
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Продукция -->
+        <section class="products" id="products">
+            <div class="section-title">
+                <h2 data-ru="Наши лестницы" data-en="Our stairs" data-zh="我们的楼梯">Наши лестницы</h2>
+                <p data-ru="Готовые решения и индивидуальные проекты для вашего дома"
+                   data-en="Ready-made solutions and individual projects for your home"
+                   data-zh="为您的家提供现成解决方案和个性化项目">
+                    Готовые решения и индивидуальные проекты для вашего дома
+                </p>
+            </div>
+            
+            <div class="products-grid" id="productsGrid"></div>
+            
+            <div class="load-more-btn">
+                <button class="btn" onclick="loadMoreProducts()" id="loadMoreBtn" 
+                        data-ru="Загрузить еще" data-en="Load more" data-zh="加载更多">
+                    Загрузить еще
+                </button>
+            </div>
+        </section>
+
+        <!-- Услуги -->
+        <section class="services" id="services">
+            <div class="section-title">
+                <h2 style="color: white;" data-ru="Наши услуги" data-en="Our services" data-zh="我们的服务">Наши услуги</h2>
+                <p style="color: #b0b0b0;" data-ru="Профессиональный подход на каждом этапе"
+                   data-en="Professional approach at every stage"
+                   data-zh="每个阶段的专业方法">
+                    Профессиональный подход на каждом этапе
+                </p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card" onclick="openModal('service', 'Проектирование')">
+                    <div class="service-icon">📐</div>
+                    <h3 data-ru="Проектирование" data-en="Design" data-zh="设计">Проектирование</h3>
+                    <p data-ru="Разработка индивидуального проекта с учетом всех пожеланий"
+                       data-en="Development of an individual project taking into account all wishes"
+                       data-zh="考虑到所有需求的个性化项目开发">
+                        Разработка индивидуального проекта с учетом всех пожеланий
+                    </p>
+                    <button class="btn-order" onclick="event.stopPropagation(); openModal('service', 'Проектирование')"
+                            data-ru="Заказать" data-en="Order" data-zh="订购">
+                        Заказать
+                    </button>
+                </div>
+                
+                <div class="service-card" onclick="openModal('service', 'Замер')">
+                    <div class="service-icon">📏</div>
+                    <h3 data-ru="Выезд на замер" data-en="Measurement visit" data-zh="上门测量">Выезд на замер</h3>
+                    <p data-ru="Бесплатный выезд специалиста для точных замеров"
+                       data-en="Free specialist visit for accurate measurements"
+                       data-zh="免费专业人员上门进行精确测量">
+                        Бесплатный выезд специалиста для точных замеров
+                    </p>
+                    <button class="btn-order" onclick="event.stopPropagation(); openModal('service', 'Замер')"
+                            data-ru="Вызвать" data-en="Call" data-zh="预约">
+                        Вызвать
+                    </button>
+                </div>
+                
+                <div class="service-card" onclick="openModal('service', 'Производство')">
+                    <div class="service-icon">⚙️</div>
+                    <h3 data-ru="Производство" data-en="Production" data-zh="生产">Производство</h3>
+                    <p data-ru="Изготовление элементов на современном оборудовании"
+                       data-en="Manufacturing of elements on modern equipment"
+                       data-zh="在现代设备上制造构件">
+                        Изготовление элементов на современном оборудовании
+                    </p>
+                    <button class="btn-order" onclick="event.stopPropagation(); openModal('service', 'Производство')"
+                            data-ru="Узнать" data-en="Learn more" data-zh="了解">
+                        Узнать
+                    </button>
+                </div>
+                
+                <div class="service-card" onclick="openModal('service', 'Монтаж')">
+                    <div class="service-icon">🔨</div>
+                    <h3 data-ru="Монтаж и установка" data-en="Installation" data-zh="安装">Монтаж и установка</h3>
+                    <p data-ru="Профессиональная сборка и установка на объекте"
+                       data-en="Professional assembly and installation on site"
+                       data-zh="专业的现场组装和安装">
+                        Профессиональная сборка и установка на объекте
+                    </p>
+                    <button class="btn-order" onclick="event.stopPropagation(); openModal('service', 'Монтаж')"
+                            data-ru="Заказать" data-en="Order" data-zh="订购">
+                        Заказать
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="contacts" id="contacts">
+            <div class="section-title">
+                <h2 data-ru="Контакты" data-en="Contacts" data-zh="联系方式">Контакты</h2>
+                <p data-ru="Приезжайте к нам в шоу-рум или свяжитесь любым удобным способом"
+                   data-en="Come to our showroom or contact us in any convenient way"
+                   data-zh="来我们的展厅或通过任何方便的方式联系我们">
+                    Приезжайте к нам в шоу-рум или свяжитесь любым удобным способом
+                </p>
+            </div>
+            
+            <div class="contacts-content">
+                <div class="contact-info">
+                    <h3 data-ru="Как нас найти" data-en="How to find us" data-zh="如何找到我们">Как нас найти</h3>
+                    
+                    <div class="contact-detail" onclick="openMap()">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <strong data-ru="Адрес:" data-en="Address:" data-zh="地址：">Адрес:</strong>
+                            <span data-ru="Строительный комплекс 'СЛАВЯНСКИЙ МИР', 41 км МКАД, павильон Е 5/4"
+                                  data-en="Shopping complex 'SLAVYANSKY MIR', 41 km MKAD, pavilion E 5/4"
+                                  data-zh="'斯拉夫世界'建筑群，莫斯科环城公路41公里，E 5/4展馆">
+                                Строительный комплекс "СЛАВЯНСКИЙ МИР", 41 км МКАД, павильон Е 5/4
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail" onclick="showMetroInfo()">
+                        <div class="contact-icon">🚇</div>
+                        <div class="contact-text">
+                            <strong data-ru="Метро:" data-en="Metro:" data-zh="地铁：">Метро:</strong>
+                            <span data-ru="Тютчевская (5 минут пешком)" data-en="Tyutchevskaya (5 minutes walk)" data-zh="秋切夫斯卡娅站（步行5分钟）">
+                                Тютчевская (5 минут пешком)
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail" onclick="callPhone()">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <strong data-ru="Телефон:" data-en="Phone:" data-zh="电话：">Телефон:</strong>
+                            <span>+7 (495) 123-45-67</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail" onclick="sendEmail()">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-text">
+                            <strong data-ru="Email:" data-en="Email:" data-zh="邮箱：">Email:</strong>
+                            <span>info@woodcraft.ru</span>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-detail" onclick="showSchedule()">
+                        <div class="contact-icon">⏰</div>
+                        <div class="contact-text">
+                            <strong data-ru="Режим работы:" data-en="Working hours:" data-zh="工作时间：">Режим работы:</strong>
+                            <span data-ru="Пн-Пт: 9:00 - 20:00<br>Сб-Вс: 10:00 - 18:00"
+                                  data-en="Mon-Fri: 9:00 - 20:00<br>Sat-Sun: 10:00 - 18:00"
+                                  data-zh="周一至周五：9:00 - 20:00<br>周六至周日：10:00 - 18:00">
+                                Пн-Пт: 9:00 - 20:00<br>Сб-Вс: 10:00 - 18:00
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="map" onclick="openFullMap()">
+                    <div class="map-placeholder" data-ru="Нажмите, чтобы открыть карту<br>Строительный комплекс 'СЛАВЯНСКИЙ МИР'<br>Павильон Е 5/4"
+                          data-en="Click to open map<br>Shopping complex 'SLAVYANSKY MIR'<br>Pavilion E 5/4"
+                          data-zh="点击打开地图<br>'斯拉夫世界'建筑群<br>E 5/4展馆">
+                        Нажмите, чтобы открыть карту<br>Строительный комплекс "СЛАВЯНСКИЙ МИР"<br>Павильон Е 5/4
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Форма обратной связи -->
+            <div class="feedback-form">
+                <h3 style="text-align: center; margin-bottom: 40px; color: #DAA520;" 
+                    data-ru="Оставить заявку" data-en="Leave a request" data-zh="提交申请">
+                    Оставить заявку
+                </h3>
+                <form id="contactForm" onsubmit="return submitForm(event)">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Ваше имя" required 
+                               data-ru="Ваше имя" data-en="Your name" data-zh="您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Телефон" required
+                               data-ru="Телефон" data-en="Phone" data-zh="电话">
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email"
+                               data-ru="Email" data-en="Email" data-zh="邮箱">
+                    </div>
+                    <div class="form-group">
+                        <select id="service" required>
+                            <option value="" data-ru="Выберите услугу" data-en="Select service" data-zh="选择服务">Выберите услугу</option>
+                            <option data-ru="Консультация" data-en="Consultation" data-zh="咨询">Консультация</option>
+                            <option data-ru="Замер" data-en="Measurement" data-zh="测量">Замер</option>
+                            <option data-ru="Расчет стоимости" data-en="Cost calculation" data-zh="成本计算">Расчет стоимости</option>
+                            <option data-ru="Другое" data-en="Other" data-zh="其他">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" placeholder="Ваше сообщение"
+                                  data-ru="Ваше сообщение" data-en="Your message" data-zh="您的留言"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" 
+                            data-ru="Отправить заявку" data-en="Send request" data-zh="发送申请">
+                        Отправить заявку
+                    </button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Страница 2: Материалы (категории) -->
+    <div class="page" id="materials-page">
+        <section class="materials-page">
+            <div class="materials-header">
+                <h1 data-ru="Материалы и комплектующие" data-en="Materials and Components" data-zh="材料和配件">Материалы и комплектующие</h1>
+                <p data-ru="Широкий выбор качественных материалов для ваших лестниц" 
+                   data-en="Wide selection of high-quality materials for your stairs"
+                   data-zh="为您的楼梯提供多种优质材料">
+                    Широкий выбор качественных материалов для ваших лестниц
+                </p>
+            </div>
+
+            <div class="materials-categories" id="materialsCategories"></div>
+        </section>
+    </div>
+
+    <!-- Страница 3: Подкатегория (товары) -->
+    <div class="page" id="subcategory-page">
+        <section class="subcategory-page">
+            <div class="subcategory-header">
+                <button class="back-btn" onclick="goToMaterials()">
+                    <span>←</span> <span data-ru="Назад к материалам" data-en="Back to materials" data-zh="返回材料">Назад к материалам</span>
+                </button>
+                <h1 class="subcategory-title" id="subcategoryTitle">Ступени</h1>
+            </div>
+
+            <div class="items-grid" id="itemsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Страница 4: Детали товара -->
+    <div class="page" id="detail-page">
+        <section class="detail-page">
+            <div class="subcategory-header">
+                <button class="back-btn" onclick="goToSubcategory()">
+                    <span>←</span> <span data-ru="Назад" data-en="Back" data-zh="返回">Назад</span>
+                </button>
+            </div>
+
+            <div class="detail-content" id="detailContent"></div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>WOODCRAFT</h4>
+                <p data-ru="Производство деревянных лестниц и комплектующих премиум-класса с 2002 года."
+                   data-en="Production of premium wooden stairs and components since 2002."
+                   data-zh="自2002年以来，生产 premium 级木制楼梯和配件。">
+                    Производство деревянных лестниц и комплектующих премиум-класса с 2002 года.
+                </p>
+                <div class="social-links">
+                    <div class="social-link" onclick="openSocial('facebook')">📘</div>
+                    <div class="social-link" onclick="openSocial('instagram')">📷</div>
+                    <div class="social-link" onclick="openSocial('youtube')">▶️</div>
+                    <div class="social-link" onclick="openSocial('telegram')">📱</div>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-ru="Навигация" data-en="Navigation" data-zh="导航">Навигация</h4>
+                <a onclick="goToHome()" data-ru="Главная" data-en="Home" data-zh="首页">Главная</a>
+                <a onclick="scrollToSection('products')" data-ru="Лестницы" data-en="Stairs" data-zh="楼梯">Лестницы</a>
+                <a onclick="goToMaterials()" data-ru="Материалы" data-en="Materials" data-zh="材料">Материалы</a>
+                <a onclick="scrollToSection('services')" data-ru="Услуги" data-en="Services" data-zh="服务">Услуги</a>
+                <a onclick="scrollToSection('contacts')" data-ru="Контакты" data-en="Contacts" data-zh="联系方式">Контакты</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-ru="Продукция" data-en="Products" data-zh="产品">Продукция</h4>
+                <a onclick="goToMaterials()" data-ru="Прямые лестницы" data-en="Straight stairs" data-zh="直楼梯">Прямые лестницы</a>
+                <a onclick="goToMaterials()" data-ru="Винтовые лестницы" data-en="Spiral stairs" data-zh="螺旋楼梯">Винтовые лестницы</a>
+                <a onclick="goToMaterials()" data-ru="Лестницы с площадкой" data-en="Stairs with landing" data-zh="带平台的楼梯">Лестницы с площадкой</a>
+                <a onclick="goToMaterials()" data-ru="Модульные лестницы" data-en="Modular stairs" data-zh="模块化楼梯">Модульные лестницы</a>
+                <a onclick="goToMaterials()" data-ru="Эксклюзивные проекты" data-en="Exclusive projects" data-zh="独家项目">Эксклюзивные проекты</a>
+            </div>
+            
+            <div class="footer-col">
+                <h4 data-ru="Контакты" data-en="Contacts" data-zh="联系方式">Контакты</h4>
+                <p data-ru="📍 Строительный комплекс 'СЛАВЯНСКИЙ МИР'" data-en="📍 Shopping complex 'SLAVYANSKY MIR'" data-zh="📍 '斯拉夫世界'建筑群">📍 Строительный комплекс "СЛАВЯНСКИЙ МИР"</p>
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@woodcraft.ru</p>
+                <p data-ru="⏰ Пн-Пт: 9:00-20:00" data-en="⏰ Mon-Fri: 9:00-20:00" data-zh="⏰ 周一至周五：9:00-20:00">⏰ Пн-Пт: 9:00-20:00</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 WoodCraft Elite. <span data-ru="Все права защищены." data-en="All rights reserved." data-zh="版权所有。">Все права защищены.</span></p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Заказать звонок</h2>
+            <p id="modalSubtitle" style="color: #DAA520; margin-bottom: 20px;"></p>
+            <form id="modalForm" onsubmit="return submitModalForm(event)">
+                <div class="form-group">
+                    <input type="text" id="modalName" placeholder="Ваше имя" required
+                           data-ru="Ваше имя" data-en="Your name" data-zh="您的姓名">
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="modalPhone" placeholder="Телефон" required
+                           data-ru="Телефон" data-en="Phone" data-zh="电话">
+                </div>
+                <div class="form-group">
+                    <textarea id="modalMessage" placeholder="Сообщение (необязательно)"
+                              data-ru="Сообщение (необязательно)" data-en="Message (optional)" data-zh="留言（可选）"></textarea>
+                </div>
+                <button type="submit" class="submit-btn" id="modalSubmitBtn" 
+                        data-ru="Отправить" data-en="Send" data-zh="发送">
+                    Отправить
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Контейнер для уведомлений -->
+    <div class="notification-container" id="notificationContainer"></div>
+
+    <!-- Кнопка наверх -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Данные для товаров (130 товаров)
+        const products = [];
+        const productNames = {
+            ru: ['Классическая лестница', 'Винтовая лестница', 'Лестница с площадкой', 'Модульная лестница', 'Эксклюзивная лестница', 'Маршевая лестница', 'Лестница на косоурах', 'Лестница на больцах', 'Консольная лестница', 'Складная лестница'],
+            en: ['Classic Staircase', 'Spiral Staircase', 'Staircase with Landing', 'Modular Staircase', 'Exclusive Staircase', 'Flight Staircase', 'Stringer Staircase', 'Bolted Staircase', 'Cantilever Staircase', 'Folding Staircase'],
+            zh: ['经典楼梯', '螺旋楼梯', '带平台楼梯', '模块化楼梯', '独家楼梯', '直跑楼梯', '桁架楼梯', '螺栓楼梯', '悬臂楼梯', '折叠楼梯']
+        };
+        
+        const descriptions = {
+            ru: ['Элегантная прямая лестница из дуба', 'Компактное решение для небольших помещений', 'Удобная и безопасная конструкция', 'Современный дизайн', 'Уникальный проект премиум-класса', 'Классический стиль', 'Надежная конструкция', 'Минималистичный дизайн', 'Современное решение', 'Практичный вариант'],
+            en: ['Elegant straight oak staircase', 'Compact solution for small spaces', 'Convenient and safe design', 'Modern design', 'Unique premium project', 'Classic style', 'Reliable construction', 'Minimalist design', 'Modern solution', 'Practical option'],
+            zh: ['优雅的直橡木楼梯', '适用于小空间的紧凑解决方案', '方便安全的设计', '现代设计', '独特的 premium 项目', '经典风格', '可靠的结构', '简约设计', '现代解决方案', '实用选择']
+        };
+
+        // Данные для материалов (категории)
+        const materialCategories = [
+            {
+                id: 'steps',
+                icon: '📏',
+                nameRu: 'Ступени',
+                nameEn: 'Steps',
+                nameZh: '楼梯踏板',
+                descRu: 'Широкий выбор ступеней из различных пород дерева',
+                descEn: 'Wide selection of steps from various wood species',
+                descZh: '各种木材的楼梯踏板',
+                count: 45
+            },
+            {
+                id: 'balusters',
+                icon: '⚜️',
+                nameRu: 'Балясины',
+                nameEn: 'Balusters',
+                nameZh: '栏杆',
+                descRu: 'Элегантные балясины для вашей лестницы',
+                descEn: 'Elegant balusters for your staircase',
+                descZh: '优雅的楼梯栏杆',
+                count: 38
+            },
+            {
+                id: 'railings',
+                icon: '🪵',
+                nameRu: 'Перила',
+                nameEn: 'Railings',
+                nameZh: '扶手',
+                descRu: 'Прочные и красивые перила и поручни',
+                descEn: 'Strong and beautiful railings and handrails',
+                descZh: '坚固美观的扶手和栏杆',
+                count: 52
+            },
+            {
+                id: 'fasteners',
+                icon: '🔩',
+                nameRu: 'Крепеж',
+                nameEn: 'Fasteners',
+                nameZh: '紧固件',
+                descRu: 'Надежные крепежные элементы для лестниц',
+                descEn: 'Reliable fasteners for stairs',
+                descZh: '可靠的楼梯紧固件',
+                count: 67
+            },
+            {
+                id: 'decor',
+                icon: '🎨',
+                nameRu: 'Декор',
+                nameEn: 'Decor',
+                nameZh: '装饰',
+                descRu: 'Декоративные элементы для украшения',
+                descEn: 'Decorative elements for decoration',
+                descZh: '装饰元素',
+                count: 29
+            },
+            {
+                id: 'wood',
+                icon: '🌲',
+                nameRu: 'Пиломатериалы',
+                nameEn: 'Lumber',
+                nameZh: '木材',
+                descRu: 'Качественный пиломатериал различных пород',
+                descEn: 'High-quality lumber of various species',
+                descZh: '各种优质木材',
+                count: 73
+            }
+        ];
+
+        // Генерация 130 товаров
+        for (let i = 1; i <= 130; i++) {
+            const typeIndex = i % 10;
+            const basePrice = Math.floor(Math.random() * 300000) + 200000;
+            const discount = Math.random() > 0.5 ? Math.floor(Math.random() * 30) + 10 : 0;
+            const finalPrice = discount ? Math.floor(basePrice * (1 - discount / 100)) : basePrice;
+            
+            products.push({
+                id: i,
+                name: productNames.ru[typeIndex] + ' №' + i,
+                nameEn: productNames.en[typeIndex] + ' #' + i,
+                nameZh: productNames.zh[typeIndex] + ' #' + i,
+                description: descriptions.ru[typeIndex] + ' ' + i,
+                descriptionEn: descriptions.en[typeIndex] + ' ' + i,
+                descriptionZh: descriptions.zh[typeIndex] + ' ' + i,
+                price: finalPrice.toLocaleString() + ' ₽',
+                priceEn: '$' + Math.floor(finalPrice / 90).toLocaleString(),
+                priceZh: '¥' + Math.floor(finalPrice / 12).toLocaleString(),
+                oldPrice: discount ? basePrice.toLocaleString() + ' ₽' : null,
+                oldPriceEn: discount ? '$' + Math.floor(basePrice / 90).toLocaleString() : null,
+                oldPriceZh: discount ? '¥' + Math.floor(basePrice / 12).toLocaleString() : null,
+                discount: discount,
+                image: `https://images.unsplash.com/photo-${[1600585154340, 1586105251261, 1518739744860, 1585323002539, 1600566127271][typeIndex % 5]}?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80`,
+                category: ['steps', 'balusters', 'railings', 'fasteners', 'decor', 'wood'][Math.floor(Math.random() * 6)]
+            });
+        }
+
+        let productsLoaded = 6;
+        let currentLang = 'ru';
+        let currentModalType = 'call';
+        let currentModalItem = '';
+        let currentCategory = '';
+        let currentItem = null;
+
+        // Закрыть предупреждение
+        function closeDisclaimer() {
+            document.getElementById('disclaimerOverlay').style.display = 'none';
+            
+            // Показываем cookie уведомление через 1 секунду после закрытия предупреждения
+            setTimeout(() => {
+                document.getElementById('cookieConsent').classList.add('show');
+            }, 1000);
+            
+            // Запускаем уведомления о скидках
+            setTimeout(() => {
+                setInterval(showDiscountNotification, 8000);
+            }, 2000);
+        }
+
+        // Показать cookie уведомление при загрузке
+        window.onload = function() {
+            createParticles();
+            loadProducts();
+            loadMaterialCategories();
+            
+            // Предупреждение уже показывается автоматически
+            // Cookie уведомление покажется после закрытия предупреждения
+        };
+
+        // Функции для навигации по страницам
+        function goToHome() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('home-page').classList.add('active');
+            updateBreadcrumbs(['Главная']);
+            window.scrollTo(0, 0);
+        }
+
+        function goToMaterials() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('materials-page').classList.add('active');
+            updateBreadcrumbs(['Главная', 'Материалы']);
+            window.scrollTo(0, 0);
+        }
+
+        function goToSubcategory(categoryId, categoryName) {
+            currentCategory = categoryId;
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('subcategory-page').classList.add('active');
+            document.getElementById('subcategoryTitle').textContent = categoryName;
+            loadSubcategoryItems(categoryId);
+            updateBreadcrumbs(['Главная', 'Материалы', categoryName]);
+            window.scrollTo(0, 0);
+        }
+
+        function goToDetail(item) {
+            currentItem = item;
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('detail-page').classList.add('active');
+            loadDetail(item);
+            updateBreadcrumbs(['Главная', 'Материалы', document.getElementById('subcategoryTitle').textContent, item.name]);
+            window.scrollTo(0, 0);
+        }
+
+        function goToSubcategory() {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('subcategory-page').classList.add('active');
+            updateBreadcrumbs(['Главная', 'Материалы', document.getElementById('subcategoryTitle').textContent]);
+            window.scrollTo(0, 0);
+        }
+
+        // Обновление хлебных крошек
+        function updateBreadcrumbs(pages) {
+            const container = document.getElementById('breadcrumbsContainer');
+            let html = '<div class="breadcrumb-item">';
+            
+            pages.forEach((page, index) => {
+                if (index < pages.length - 1) {
+                    if (index === 0) {
+                        html += `<span class="breadcrumb-link" onclick="goToHome()">${page}</span>`;
+                    } else if (index === 1) {
+                        html += `<span class="breadcrumb-link" onclick="goToMaterials()">${page}</span>`;
+                    } else {
+                        html += `<span class="breadcrumb-link" onclick="goToSubcategory()">${page}</span>`;
+                    }
+                    html += `<span class="breadcrumb-separator">›</span>`;
+                } else {
+                    html += `<span class="breadcrumb-current">${page}</span>`;
+                }
+            });
+            
+            html += '</div>';
+            container.innerHTML = html;
+        }
+
+        // Загрузка категорий материалов
+        function loadMaterialCategories() {
+            const grid = document.getElementById('materialsCategories');
+            grid.innerHTML = '';
+            
+            materialCategories.forEach(category => {
+                const card = document.createElement('div');
+                card.className = 'material-category';
+                card.onclick = () => goToSubcategory(category.id, category['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : 'Ru')]);
+                
+                card.innerHTML = `
+                    <div class="category-icon">${category.icon}</div>
+                    <h2>${category['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : 'Ru')]}</h2>
+                    <p>${category['desc' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : 'Ru')]}</p>
+                    <div class="category-stats">
+                        <span>${category.count}</span> ${currentLang === 'en' ? 'items' : currentLang === 'zh' ? '件商品' : 'товаров'}
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Загрузка товаров в подкатегорию
+        function loadSubcategoryItems(categoryId) {
+            const grid = document.getElementById('itemsGrid');
+            grid.innerHTML = '';
+            
+            const categoryProducts = products.filter(p => p.category === categoryId).slice(0, 20);
+            
+            categoryProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'item-card';
+                card.onclick = () => goToDetail(product);
+                
+                card.innerHTML = `
+                    <div class="item-image" style="background-image: url('${product.image}')"></div>
+                    <h3>${product['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</h3>
+                    <p>${product['description' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')].substring(0, 50)}...</p>
+                    <div class="item-price">
+                        <span>${product['price' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</span>
+                    </div>
+                    <button class="btn-details" onclick="event.stopPropagation(); goToDetail(product)">${currentLang === 'en' ? 'Details' : currentLang === 'zh' ? '详情' : 'Подробнее'}</button>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Загрузка деталей товара
+        function loadDetail(item) {
+            const container = document.getElementById('detailContent');
+            
+            container.innerHTML = `
+                <div class="detail-image" style="background-image: url('${item.image}')"></div>
+                <div class="detail-info">
+                    <h2>${item['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</h2>
+                    <p class="detail-description">${item['description' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</p>
+                    
+                    <div class="detail-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">${currentLang === 'en' ? 'Material' : currentLang === 'zh' ? '材料' : 'Материал'}:</span>
+                            <span class="spec-value">${currentLang === 'en' ? 'Oak' : currentLang === 'zh' ? '橡木' : 'Дуб'}</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">${currentLang === 'en' ? 'Size' : currentLang === 'zh' ? '尺寸' : 'Размер'}:</span>
+                            <span class="spec-value">1000 × 300 × 50 мм</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">${currentLang === 'en' ? 'Weight' : currentLang === 'zh' ? '重量' : 'Вес'}:</span>
+                            <span class="spec-value">${Math.floor(Math.random() * 20 + 10)} кг</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">${currentLang === 'en' ? 'In stock' : currentLang === 'zh' ? '库存' : 'В наличии'}:</span>
+                            <span class="spec-value">${Math.floor(Math.random() * 50 + 10)} ${currentLang === 'en' ? 'pcs' : currentLang === 'zh' ? '件' : 'шт'}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-price">
+                        <span>${item['price' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</span>
+                    </div>
+                    
+                    <div class="detail-actions">
+                        <button class="btn-buy" onclick="openModal('product', '${item['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}')">
+                            ${currentLang === 'en' ? 'Buy now' : currentLang === 'zh' ? '立即购买' : 'Купить сейчас'}
+                        </button>
+                        <button class="btn-favorite" onclick="showNotification('favorite')">❤️</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Функции для cookie
+        function acceptCookies() {
+            document.getElementById('cookieConsent').classList.remove('show');
+            showNotification('cookies.accepted');
+        }
+
+        function rejectCookies() {
+            document.getElementById('cookieConsent').classList.remove('show');
+            showNotification('cookies.rejected');
+        }
+
+        function openCookieSettings() {
+            document.getElementById('cookieConsent').classList.remove('show');
+            openModal('settings', 'Настройки cookie');
+        }
+
+        // Функция смены языка
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Обновляем активную кнопку
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Обновляем все элементы с data-атрибутами
+            document.querySelectorAll('[data-' + lang + ']').forEach(element => {
+                const translation = element.getAttribute('data-' + lang);
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                    element.placeholder = translation;
+                } else if (element.tagName === 'OPTION') {
+                    element.textContent = translation;
+                } else {
+                    element.innerHTML = translation;
+                }
+            });
+            
+            // Обновляем товары
+            loadProducts();
+            loadMaterialCategories();
+            if (currentCategory) {
+                loadSubcategoryItems(currentCategory);
+            }
+            if (currentItem) {
+                loadDetail(currentItem);
+            }
+            
+            showNotification('notifications.langChanged');
+        }
+
+        // Загрузка товаров
+        function loadProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            for (let i = 0; i < Math.min(productsLoaded, products.length); i++) {
+                const product = products[i];
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openModal('product', product['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]);
+                
+                let priceHtml = `<span class="price">${product['price' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</span>`;
+                
+                if (product.discount) {
+                    priceHtml = `
+                        <div class="price-container">
+                            <span class="price">${product['price' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</span>
+                            <span class="old-price">${product['oldPrice' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</span>
+                            <span class="discount-badge">-${product.discount}%</span>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = `
+                    <div class="product-image" style="background-image: url('${product.image}')">
+                        <div class="product-overlay">
+                            <span data-ru="Подробнее" data-en="Details" data-zh="详情">Подробнее</span>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3>${product['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</h3>
+                        <p>${product['description' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}</p>
+                        <div class="product-price">
+                            ${priceHtml}
+                            <button class="btn-order" onclick="event.stopPropagation(); openModal('product', '${product['name' + (currentLang === 'en' ? 'En' : currentLang === 'zh' ? 'Zh' : '')]}')"
+                                    data-ru="Заказать" data-en="Order" data-zh="订购">
+                                ${currentLang === 'en' ? 'Order' : currentLang === 'zh' ? '订购' : 'Заказать'}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            }
+            
+            // Обновляем текст кнопки "Загрузить еще"
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (productsLoaded >= products.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'inline-block';
+                loadMoreBtn.textContent = currentLang === 'en' ? 'Load more' : currentLang === 'zh' ? '加载更多' : 'Загрузить еще';
+            }
+        }
+
+        // Загрузить еще товары
+        function loadMoreProducts() {
+            const remaining = products.length - productsLoaded;
+            const toLoad = Math.min(6, remaining);
+            productsLoaded += toLoad;
+            
+            loadProducts();
+            
+            // Анимация загрузки
+            const btn = document.getElementById('loadMoreBtn');
+            btn.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 200);
+            
+            // Показываем уведомление
+            showNotification('products.loaded', { count: toLoad });
+            
+            // Создаем частицы при загрузке
+            createLoadParticles();
+        }
+
+        // Создание частиц при загрузке
+        function createLoadParticles() {
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 20 + 5 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                document.querySelector('.particles').appendChild(particle);
+                
+                setTimeout(() => {
+                    particle.remove();
+                }, 5000);
+            }
+        }
+
+        // Показать уведомление о скидке
+        function showDiscountNotification() {
+            const randomProduct = products[Math.floor(Math.random() * products.length)];
+            const discounts = [
+                { 
+                    ru: `🔥 СКИДКА ${randomProduct.discount || 20}% на "${randomProduct.name}"!`, 
+                    en: `🔥 ${randomProduct.discount || 20}% OFF on "${randomProduct.nameEn}"!`, 
+                    zh: `🔥 "${randomProduct.nameZh}" 优惠 ${randomProduct.discount || 20}%！` 
+                },
+                { 
+                    ru: '🎁 Бесплатный замер до конца недели!', 
+                    en: '🎁 Free measurement until the end of the week!', 
+                    zh: '🎁 本周结束前免费测量！' 
+                },
+                { 
+                    ru: '💰 Рассрочка 0% на 12 месяцев!', 
+                    en: '💰 0% installment for 12 months!', 
+                    zh: '💰 12个月0%分期付款！' 
+                },
+                { 
+                    ru: '✨ Дизайн-проект в подарок!', 
+                    en: '✨ Free design project as a gift!', 
+                    zh: '✨ 免费赠送设计项目！' 
+                }
+            ];
+            
+            const discount = discounts[Math.floor(Math.random() * discounts.length)];
+            
+            const notification = document.createElement('div');
+            notification.className = 'notification show';
+            notification.onclick = function() {
+                if (discount.ru.includes('скидка') && randomProduct) {
+                    // Если в уведомлении есть название товара, открываем страницу товара
+                    goToDetail(randomProduct);
+                } else {
+                    // Иначе открываем общее модальное окно для акции
+                    openModal('promo', discount[currentLang] || discount.ru);
+                }
+                this.remove();
+            };
+            
+            notification.innerHTML = `
+                <div class="notification-title">${discount[currentLang] || discount.ru}</div>
+                <div class="notification-message" data-ru="Нажмите, чтобы перейти к товару!" 
+                     data-en="Click to go to product!" 
+                     data-zh="点击查看商品！">
+                    ${currentLang === 'en' ? 'Click to go to product!' : currentLang === 'zh' ? '点击查看商品！' : 'Нажмите, чтобы перейти к товару!'}
+                </div>
+                <div class="notification-timer">
+                    <div class="notification-timer-bar"></div>
+                </div>
+            `;
+            
+            document.getElementById('notificationContainer').appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Функция показа уведомлений
+        function showNotification(message, params = {}) {
+            const notification = document.createElement('div');
+            notification.className = 'notification show';
+            
+            let title = '';
+            let text = '';
+            
+            if (message === 'products.loaded') {
+                title = currentLang === 'en' ? '✅ Loaded!' : currentLang === 'zh' ? '✅ 已加载！' : '✅ Загружено!';
+                text = currentLang === 'en' ? `${params.count} more products added` : 
+                       currentLang === 'zh' ? `又添加了${params.count}个产品` : 
+                       `Добавлено еще ${params.count} товаров`;
+            } else if (message === 'notifications.langChanged') {
+                title = currentLang === 'en' ? '🌐 Language changed' : 
+                        currentLang === 'zh' ? '🌐 语言已更改' : 
+                        '🌐 Язык изменен';
+                text = currentLang === 'en' ? 'Now in English' : 
+                       currentLang === 'zh' ? '现在中文' : 
+                       'Теперь на русском';
+            } else if (message === 'cookies.accepted') {
+                title = currentLang === 'en' ? '🍪 Cookies accepted' : 
+                        currentLang === 'zh' ? '🍪 Cookie 已接受' : 
+                        '🍪 Cookie приняты';
+                text = currentLang === 'en' ? 'Thank you for your choice!' : 
+                       currentLang === 'zh' ? '感谢您的选择！' : 
+                       'Спасибо за ваш выбор!';
+            } else if (message === 'cookies.rejected') {
+                title = currentLang === 'en' ? '🍪 Cookies rejected' : 
+                        currentLang === 'zh' ? '🍪 Cookie 已拒绝' : 
+                        '🍪 Cookie отклонены';
+                text = currentLang === 'en' ? 'Only necessary cookies will be used.' : 
+                       currentLang === 'zh' ? '将仅使用必要的 cookie。' : 
+                       'Будут использоваться только необходимые cookie.';
+            } else if (message === 'favorite') {
+                title = currentLang === 'en' ? '❤️ Added to favorites' : 
+                        currentLang === 'zh' ? '❤️ 已添加到收藏夹' : 
+                        '❤️ Добавлено в избранное';
+                text = currentLang === 'en' ? 'The product has been added to your favorites' : 
+                       currentLang === 'zh' ? '商品已添加到收藏夹' : 
+                       'Товар добавлен в избранное';
+            }
+            
+            notification.innerHTML = `
+                <div class="notification-title">${title}</div>
+                <div class="notification-message">${text}</div>
+                <div class="notification-timer">
+                    <div class="notification-timer-bar"></div>
+                </div>
+            `;
+            
+            document.getElementById('notificationContainer').appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 5000);
+        }
+
+        // Создание фоновых частиц
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 50 + 10 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.animationDuration = Math.random() * 10 + 10 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Прокрутка к секции
+        function scrollToSection(sectionId) {
+            goToHome();
+            setTimeout(() => {
+                const element = document.getElementById(sectionId);
+                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                const elementPosition = element.offsetTop - navbarHeight;
+                
+                window.scrollTo({
+                    top: elementPosition,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+
+        // Открыть модальное окно с контекстом
+        function openModal(type, item = '') {
+            const modal = document.getElementById('modal');
+            const title = document.getElementById('modalTitle');
+            const subtitle = document.getElementById('modalSubtitle');
+            const submitBtn = document.getElementById('modalSubmitBtn');
+            
+            currentModalType = type;
+            currentModalItem = item;
+            
+            const titles = {
+                call: { ru: '📞 Заказать звонок', en: '📞 Request a call', zh: '📞 请求回电' },
+                calculate: { ru: '💰 Рассчитать стоимость', en: '💰 Calculate cost', zh: '💰 计算成本' },
+                design: { ru: '🎨 Заказать дизайн-проект', en: '🎨 Order design project', zh: '🎨 订购设计项目' },
+                measurement: { ru: '📏 Вызвать замерщика', en: '📏 Call a surveyor', zh: '📏 呼叫测量员' },
+                production: { ru: '⚙️ Узнать о производстве', en: '⚙️ Learn about production', zh: '⚙️ 了解生产' },
+                installation: { ru: '🔨 Заказать монтаж', en: '🔨 Order installation', zh: '🔨 订购安装' },
+                order: { ru: '🛒 Оформить заказ', en: '🛒 Place an order', zh: '🛒 下订单' },
+                settings: { ru: '⚙️ Настройки cookie', en: '⚙️ Cookie settings', zh: '⚙️ Cookie 设置' },
+                product: { ru: '🪑 Заказать товар', en: '🪑 Order product', zh: '🪑 订购产品' },
+                service: { ru: '🔧 Заказать услугу', en: '🔧 Order service', zh: '🔧 订购服务' },
+                feature: { ru: '⭐ Узнать подробнее', en: '⭐ Learn more', zh: '⭐ 了解更多' },
+                material: { ru: '📦 Заказать материал', en: '📦 Order material', zh: '📦 订购材料' },
+                promo: { ru: '🎁 Акция', en: '🎁 Promotion', zh: '🎁 促销' }
+            };
+            
+            title.textContent = titles[type][currentLang];
+            
+            if (item) {
+                const subtitles = {
+                    ru: `Вы выбрали: ${item}`,
+                    en: `You selected: ${item}`,
+                    zh: `您选择了：${item}`
+                };
+                subtitle.textContent = subtitles[currentLang];
+            } else {
+                subtitle.textContent = '';
+            }
+            
+            // Меняем текст кнопки в зависимости от типа
+            const buttonTexts = {
+                call: { ru: 'Заказать звонок', en: 'Request call', zh: '请求回电' },
+                calculate: { ru: 'Рассчитать', en: 'Calculate', zh: '计算' },
+                design: { ru: 'Заказать дизайн', en: 'Order design', zh: '订购设计' },
+                measurement: { ru: 'Вызвать', en: 'Call', zh: '呼叫' },
+                production: { ru: 'Узнать', en: 'Learn', zh: '了解' },
+                installation: { ru: 'Заказать', en: 'Order', zh: '订购' },
+                order: { ru: 'Оформить', en: 'Place order', zh: '下订单' },
+                settings: { ru: 'Сохранить', en: 'Save', zh: '保存' },
+                product: { ru: 'Заказать товар', en: 'Order product', zh: '订购产品' },
+                service: { ru: 'Заказать услугу', en: 'Order service', zh: '订购服务' },
+                feature: { ru: 'Узнать', en: 'Learn', zh: '了解' },
+                material: { ru: 'Заказать', en: 'Order', zh: '订购' },
+                promo: { ru: 'Участвовать', en: 'Participate', zh: '参与' }
+            };
+            
+            submitBtn.textContent = buttonTexts[type][currentLang];
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Отправить форму
+        function submitModalForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('modalName').value;
+            const item = currentModalItem ? ` по поводу "${currentModalItem}"` : '';
+            
+            const messages = {
+                ru: `Спасибо, ${name}! Мы свяжемся с вами в ближайшее время${item}.`,
+                en: `Thank you, ${name}! We will contact you shortly${item ? ' regarding "' + currentModalItem + '"' : ''}.`,
+                zh: `谢谢, ${name}! 我们将尽快与您联系${item ? '，关于"' + currentModalItem + '"' : ''}。`
+            };
+            
+            showNotification(messages[currentLang]);
+            closeModal();
+            document.getElementById('modalForm').reset();
+            return false;
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const service = document.getElementById('service').value;
+            
+            const messages = {
+                ru: `Спасибо, ${name}! Ваша заявка на "${service}" отправлена.`,
+                en: `Thank you, ${name}! Your request for "${service}" has been sent.`,
+                zh: `谢谢, ${name}! 您的"${service}"申请已发送。`
+            };
+            
+            showNotification(messages[currentLang]);
+            document.getElementById('contactForm').reset();
+            return false;
+        }
+
+        // Функции для карты и контактов
+        function openMap() {
+            window.open('https://yandex.ru/maps/?text=41+км+МКАД+Славянский+мир', '_blank');
+        }
+
+        function openFullMap() {
+            openMap();
+        }
+
+        function showMetroInfo() {
+            const messages = {
+                ru: '🚇 Метро Тютчевская - 5 минут пешком',
+                en: '🚇 Tyutchevskaya metro - 5 minutes walk',
+                zh: '🚇 秋切夫斯卡娅地铁站 - 步行5分钟'
+            };
+            showNotification(messages[currentLang]);
+        }
+
+        function callPhone() {
+            window.location.href = 'tel:+74951234567';
+        }
+
+        function sendEmail() {
+            window.location.href = 'mailto:info@woodcraft.ru';
+        }
+
+        function showSchedule() {
+            const messages = {
+                ru: '⏰ Режим работы: Пн-Пт 9:00-20:00, Сб-Вс 10:00-18:00',
+                en: '⏰ Working hours: Mon-Fri 9:00-20:00, Sat-Sun 10:00-18:00',
+                zh: '⏰ 工作时间：周一至周五 9:00-20:00，周六至周日 10:00-18:00'
+            };
+            showNotification(messages[currentLang]);
+        }
+
+        function openSocial(social) {
+            let url = '';
+            switch(social) {
+                case 'facebook': url = 'https://facebook.com'; break;
+                case 'instagram': url = 'https://instagram.com'; break;
+                case 'youtube': url = 'https://youtube.com'; break;
+                case 'telegram': url = 'https://telegram.org'; break;
+            }
+            window.open(url, '_blank');
+        }
+
+        // Прокрутка наверх
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Отслеживание прокрутки
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Изменение навбара при прокрутке
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(10, 15, 30, 0.95)';
+                navbar.style.padding = '0.8rem 5%';
+            } else {
+                navbar.style.background = 'rgba(10, 15, 30, 0.85)';
+                navbar.style.padding = '1.2rem 5%';
+            }
+        });
+    </script>
+</body>
+</html>
